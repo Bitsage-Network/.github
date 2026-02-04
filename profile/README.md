@@ -1,15 +1,41 @@
 <div align="center">
 
-# 🔒 BitSage Network
+```
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║    ██████╗ ██╗████████╗███████╗ █████╗  ██████╗ ███████╗                      ║
+║    ██╔══██╗██║╚══██╔══╝██╔════╝██╔══██╗██╔════╝ ██╔════╝                      ║
+║    ██████╔╝██║   ██║   ███████╗███████║██║  ███╗█████╗                        ║
+║    ██╔══██╗██║   ██║   ╚════██║██╔══██║██║   ██║██╔══╝                        ║
+║    ██████╔╝██║   ██║   ███████║██║  ██║╚██████╔╝███████╗                      ║
+║    ╚═════╝ ╚═╝   ╚═╝   ╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚══════╝                      ║
+║                                                                               ║
+║                 The Economic Heart of Decentralized Compute                   ║
+║                                                                               ║
+╠═══════════════════════════════════════════════════════════════════════════════╣
+║                                                                               ║
+║    ███╗   ██╗███████╗████████╗██╗    ██╗ ██████╗ ██████╗ ██╗  ██╗            ║
+║    ████╗  ██║██╔════╝╚══██╔══╝██║    ██║██╔═══██╗██╔══██╗██║ ██╔╝            ║
+║    ██╔██╗ ██║█████╗     ██║   ██║ █╗ ██║██║   ██║██████╔╝█████╔╝             ║
+║    ██║╚██╗██║██╔══╝     ██║   ██║███╗██║██║   ██║██╔══██╗██╔═██╗             ║
+║    ██║ ╚████║███████╗   ██║   ╚███╔███╔╝╚██████╔╝██║  ██║██║  ██╗            ║
+║    ╚═╝  ╚═══╝╚══════╝   ╚═╝    ╚══╝╚══╝  ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝            ║
+║                                                                               ║
+║       Verifiable GPU Compute • ZK Proofs • TEE Attestation • Starknet         ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+```
+
+# BitSage Network
 
 **Verifiable Compute Network for Confidential Data Pipelines**
 
 [![Website](https://img.shields.io/badge/Website-bitsage.network-blue?style=for-the-badge)](https://bitsage.network)
-[![Discord](https://img.shields.io/discord/YOUR_DISCORD_ID?style=for-the-badge&logo=discord&label=Discord)](https://discord.gg/QAXDpa7F5K)
+[![Discord](https://img.shields.io/badge/Discord-Join_Us-5865F2?style=for-the-badge&logo=discord)](https://discord.gg/QAXDpa7F5K)
 [![Twitter](https://img.shields.io/badge/Twitter-@bitsagenetwork-1DA1F2?style=for-the-badge&logo=twitter)](https://twitter.com/bitsagenetwork)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
-*Built on Starknet | Powered by TEEs (TDX/SEV/H100) | DataFusion SQL Engine*
+*Built on Starknet | Powered by TEEs (TDX/SEV/H100) | GPU-Accelerated STWO Proofs*
 
 </div>
 
@@ -57,26 +83,29 @@ graph TB
 
 ## 📦 **Core Repositories**
 
-### 🦀 **[rust-node](https://github.com/Bitsage-Network/rust-node)**
-Core node implementation with Coordinator and Worker binaries.
+### 🦀 **[rust-node](https://github.com/Bitsage-Network/rust-node)** — Obelysk Protocol
+GPU Worker Node with verifiable compute capabilities.
 
-**Tech**: Rust, DataFusion, libp2p, Arrow, Intel TDX/AMD SEV  
-**Features**: Zero-copy SQL execution, TEE attestation, P2P networking, Multi-cloud GPU orchestration
+**Tech**: Rust, CUDA, DataFusion, libp2p, Arrow
+**Features**: GPU-accelerated proving, TEE attestation, Starknet multicall, Fee distribution
+
+### ⚡ **[stwo-gpu](https://github.com/Bitsage-Network/stwo-gpu)** — STWO Prover
+GPU-optimized Circle STARK prover (fork of StarkWare's Stwo).
+
+**Tech**: Rust, CUDA, Circle STARKs
+**Features**: GPU FRI folding, Memory pooling, Poseidon252 Merkle, On-chain verification
 
 ### 🏛️ **[BitSage-Cairo-Smart-Contracts](https://github.com/Bitsage-Network/BitSage-Cairo-Smart-Contracts)**
 On-chain job orchestration and proof verification.
 
-**Tech**: Cairo, Starknet  
-**Features**: JobManager, ProofVerifier, Reputation system, Gas optimization
+**Tech**: Cairo, Starknet
+**Features**: StwoVerifier, PaymentRouter, ProofGatedPayment, OracleWrapper
 
 ### 🎨 **[BitSage-WebApp](https://github.com/Bitsage-Network/BitSage-WebApp)**
 Mission Control UI for managing verifiable pipelines.
 
-**Tech**: Next.js 15, React 19, Tailwind CSS  
+**Tech**: Next.js 15, React 19, Tailwind CSS
 **Features**: Pipeline Builder, Job monitoring, Verified Asset Cards, Wallet integration
-
-### 🤖 **[Sage-Discord](https://github.com/Bitsage-Network/Sage-Discord)**
-Discord bot for community engagement *(Coming Soon)*
 
 ---
 
@@ -84,14 +113,14 @@ Discord bot for community engagement *(Coming Soon)*
 
 | Feature | Description | Status |
 |---------|-------------|--------|
-| **DataFusion SQL** | Zero-copy, columnar SQL execution in TEEs | ✅ Live |
+| **GPU STWO Prover** | Circle STARK proofs on H100 GPUs | ✅ Live |
+| **On-Chain Verification** | StwoVerifier contract on Starknet | ✅ Live |
+| **Fee Distribution** | 80% worker / 20% protocol split | ✅ Live |
 | **TEE Attestation** | Intel TDX, AMD SEV-SNP, NVIDIA H100 | ✅ Live |
-| **Multi-Cloud GPU** | AWS, Azure, GCP, IBM integration | ✅ Live |
-| **Starknet Smart Contracts** | On-chain job orchestration | ✅ Live |
-| **Pipeline Builder UI** | Visual ETL configuration | ✅ Live |
-| **ZK Proof Verification** | EZKL, Giza integration | 🚧 Roadmap |
-| **Optimistic ML** | Fraud proofs for model training | 🚧 Roadmap |
-| **Tokenomics & Staking** | $SAGE token economy | 🚧 Roadmap |
+| **DataFusion SQL** | Zero-copy, columnar SQL execution | ✅ Live |
+| **Starknet Multicall** | 4-call pipeline with 12 events/TX | ✅ Live |
+| **SAGE Token** | Native token for payments & staking | ✅ Deployed |
+| **FHE Compute** | Encrypted AI inference | 🚧 Roadmap |
 
 ---
 
@@ -141,10 +170,11 @@ Create provably authentic AI-generated content:
 
 | Metric | Value |
 |--------|-------|
-| **Repos** | 4 active |
-| **Code** | ~72K LOC |
-| **Languages** | Rust, Cairo, TypeScript |
-| **Status** | Testnet Prep |
+| **Repos** | 5 active |
+| **Proofs Verified** | 8/10 on Sepolia |
+| **Events per TX** | 12 |
+| **GPU Proving** | 21ms - 1,107ms |
+| **Status** | Sepolia Live |
 
 </div>
 
@@ -176,29 +206,31 @@ git clone https://github.com/Bitsage-Network/BitSage-WebApp.git
 
 ## 🗺️ **Roadmap**
 
-### ✅ **Phase 1: Foundation** (Q4 2024 - Q1 2025)
+### ✅ **Phase 1: Foundation** (Q4 2024)
 - [x] Core Rust node architecture
 - [x] Cairo smart contracts
 - [x] Frontend UI/UX
 - [x] TEE integration (TDX/SEV)
 - [x] DataFusion SQL engine
 
-### 🚧 **Phase 2: Testnet** (Q1 2025)
-- [ ] Deploy to Starknet Sepolia
-- [ ] Cloud GPU orchestration
-- [ ] Job execution & monitoring
-- [ ] Reputation system
+### ✅ **Phase 2: GPU Proving** (Q1 2025)
+- [x] Deploy to Starknet Sepolia
+- [x] GPU-accelerated STWO prover
+- [x] On-chain proof verification (StwoVerifier)
+- [x] Fee distribution (80% worker / 20% protocol)
+- [x] 8/10 proofs verified on Sepolia
 
-### 🔮 **Phase 3: Advanced Verification** (Q2 2025)
-- [ ] ZK proof integration (EZKL/Giza)
-- [ ] Optimistic ML fraud proofs
-- [ ] TLSNotary data provenance
-
-### 🌟 **Phase 4: Mainnet** (Q3 2025)
-- [ ] $SAGE token launch
-- [ ] Staking & slashing
-- [ ] Gamification system
+### 🚧 **Phase 3: Mainnet Prep** (Q1-Q2 2025)
+- [ ] Mainnet contract deployment
+- [ ] 100+ GPU worker nodes
+- [ ] Enterprise partnerships
 - [ ] Public mainnet launch
+
+### 🔮 **Phase 4: Scale** (Q3 2025)
+- [ ] FHE compute (encrypted AI inference)
+- [ ] Multi-cloud GPU fleet
+- [ ] Governance (DAO)
+- [ ] 1000+ worker nodes
 
 ---
 
